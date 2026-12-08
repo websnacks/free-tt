@@ -5,7 +5,7 @@
  * `updated` timestamps and are never removed (only flagged `deleted`), and points come from
  * an append-only list of events with unique ids. Merging two phones = union by id. */
 
-const VERSION = '0.2.4';
+const VERSION = '0.2.5';
 const KEY = 'learn-earn-v1';
 const AVATARS = ['🦊', '🐼', '🐯', '🐸', '🦄', '🐙', '🐵', '🐨', '🦁', '🐧', '🐢', '🚀', '⚽', '🌈', '🐶', '🐱'];
 const COLORS = ['#ef6c57', '#4f8df5', '#2bb673', '#f5a623', '#9b59b6', '#e84393', '#00a8a8', '#6c5ce7'];
@@ -202,6 +202,7 @@ function finishSession() {
       score: s.status.filter((x) => x === 'ok').length, done: doneCount(s.status), skipped: s.status.filter((x) => x === 'skip').length };
     if (final) setProgress(s.childId, s.test.id, null); else saveTestProgress();
   }
+  if (s.helped) extra.helped = s.helped;
   if (s.answered > 0) addEvent({ type: 'session', app: s.app, childId: s.childId, correct: s.correct, total: s.answered, points: s.points, mistakes: s.mistakes, ...extra });
   ui.result = { app: s.app, childId: s.childId, correct: s.correct, total: s.answered, points: s.points, mistakes: s.mistakes, timeUp: !!s.timeUp, ...extra };
   session = null;
@@ -221,10 +222,11 @@ function twoTap(key, label, act, id, cls = 'btn danger small') {
   return `<button class="${cls}${armed ? ' armed' : ''}" data-act="twoTap" data-key="${key}" data-do="${act}" data-id="${id}">${armed ? 'Tap again to confirm' : label}</button>`;
 }
 function describeEvent(e) {
-  if (e.type === 'session' && e.app === 'test') return e.final
+  const hp = e.helped ? ` · ${e.helped} with 🧮 help` : '';
+  if (e.type === 'session' && e.app === 'test') return (e.final
     ? `📝 ${esc(e.testTitle)}: ${e.score}/${e.of} right · ${mmss(e.seconds)}`
-    : `📝 ${esc(e.testTitle)} (paused at ${e.done ?? '?'}/${e.of}): ${e.correct}/${e.total} right this time`;
-  if (e.type === 'session') return `${e.app === 'maths' ? '🔢 Maths' : '🔤 Spelling'}: ${e.correct}/${e.total} right`;
+    : `📝 ${esc(e.testTitle)} (paused at ${e.done ?? '?'}/${e.of}): ${e.correct}/${e.total} right this time`) + hp;
+  if (e.type === 'session') return `${e.app === 'maths' ? '🔢 Maths' : '🔤 Spelling'}: ${e.correct}/${e.total} right${hp}`;
   if (e.type === 'redeem') return `🎁 ${esc(e.rewardName)}`;
   return `✋ ${esc(e.note || 'Bonus')}`;
 }
@@ -274,11 +276,14 @@ const views = {
     const s = session, fb = s.feedback, t = s.test;
     const clock = t?.timeLimitSec ? `<span id="clock" class="chip ${testRemaining() < 60 ? 'late' : ''}">⏱ ${mmss(testRemaining())}</span> ` : '';
     const help = t && t.warmup.length && !s.q.warm;
+    if (s.help && s.helpQ !== s.q) s.help = null; // a new question closes the help
+    const hb = !fb && canHelp(s.q.text);
     return bar(t ? `${doneCount(s.status) + 1} / ${s.total}` : `${s.i + 1} / ${s.total}`, `<button class="icon-btn" data-act="quit" aria-label="Stop">✕</button>`, `<span>${clock}<span class="chip">⭐ ${s.points}</span></span>`) + `
       ${t ? `<p class="test-label">${s.q.warm ? '🪨 Warm-up: fill in the table' : `📝 ${esc(t.title)}`}${s.status.includes('skip') ? ` · <span class="skips">⏭ ${s.status.filter((x) => x === 'skip').length} to come back to</span>` : ''}</p>` : ''}
-      <div class="question">${s.q.text.includes('?') ? fmtQ(s.q.text) : `${fmtQ(s.q.text)} =`}</div>
+      <div class="question${s.help ? ' small' : ''}">${s.q.text.includes('?') ? fmtQ(s.q.text) : `${fmtQ(s.q.text)} =`}</div>
       ${fb && !fb.ok ? `<div class="feedback bad">${fb.text}</div>` : ''}
       <div class="answer ${fb ? (fb.ok ? 'ok' : 'bad') : ''}">${esc(s.input) || '&nbsp;'}</div>
+      ${hb ? `<button class="btn helpme${s.help ? ' on' : ''}" data-act="help">${s.help ? '🧮 Help is open' : '🧮 Help me'}</button>${s.help ? s.help.html() : ''}` : ''}
       ${!fb ? keypad() + (t ? '<button class="btn wide skip" data-act="skip">Skip ⏭ <span class="muted small">come back to it later</span></button>' : '')
            : fb.ok ? `<div class="feedback ok">${fb.text}</div>`
            : '<button class="btn primary wide" data-act="next">Next →</button>'}
@@ -316,6 +321,7 @@ const views = {
             : `<p class="score">${r.correct} out of ${r.total} right this time</p>
                <p class="muted">Saved: ${r.done} of ${r.of} done${r.skipped ? `, ${r.skipped} skipped` : ''}. Carry on later where you stopped.</p>`}`
           : `<p class="score">${r.correct} out of ${r.total} right</p>`}
+        ${r.helped ? `<p class="muted">${r.helped} worked out with 🧮 help</p>` : ''}
         <div class="bigpts" style="--c:${k?.color}">+${r.points} ⭐</div>
         ${r.mistakes.length ? `<h3>Practise these</h3><ul class="mistakes">${r.mistakes.map((m) => `<li>${esc(r.app === 'spelling' ? m.a : qa(m.q, m.a))}</li>`).join('')}</ul>` : ''}
         <button class="btn primary wide" data-act="${{ maths: 'startMaths', spelling: 'startSpelling', test: 'startTest' }[r.app]}" data-id="${r.testId || ''}">${r.app !== 'test' ? 'Play again' : r.final ? 'Try again' : 'Carry on ▶'}</button>
@@ -515,14 +521,24 @@ function pinKey(k) {
   }
   render();
 }
-function mathsKey(k) { if (!session.feedback && session.input.length < 5) { session.input += k; render(); } }
+function mathsKey(k) {
+  const s = session;
+  if (s.feedback) return;
+  if (s.help && s.helpQ !== s.q) s.help = null;
+  if (s.help && !s.help.done) {
+    if (s.help.key(+k) === 'done') s.input = String(s.help.ans);
+    return render();
+  }
+  if (s.input.length < 5) { s.input += k; render(); }
+}
 function mathsEnter() {
   const s = session;
   if (s.feedback || s.input === '') return;
   s.answered++;
   if (s.app === 'test') { s.status[s.i] = Number(s.input) === s.q.ans ? 'ok' : 'wrong'; saveTestProgress(); }
   if (Number(s.input) === s.q.ans) {
-    s.feedback = { ok: true, text: scoreCorrect(POINTS.correct) };
+    if (s.help) s.helped = (s.helped || 0) + 1;
+    s.feedback = { ok: true, text: scoreCorrect(POINTS.correct).replace('Correct!', s.help ? 'Well worked out!' : 'Correct!') };
     render();
     const cur = s.i;
     setTimeout(() => { if (session === s && s.i === cur) advance(); }, 900);
@@ -546,9 +562,12 @@ const A = {
   key: (d) => (ui.view === 'pin' ? pinKey(d.k) : mathsKey(d.k)),
   del: () => {
     if (ui.view === 'pin') { ui.pin = ui.pin.slice(0, -1); render(); }
+    else if (session.help && !session.help.done) { session.help.del?.(); render(); }
     else if (!session.feedback) { session.input = session.input.slice(0, -1); render(); }
   },
   enter: () => { if (ui.view === 'maths') mathsEnter(); },
+  help: () => { const s = session; s.help = s.help ? null : makeHelp(s.q.text); s.helpQ = s.q; render(); },
+  helpClose: () => { session.help = null; render(); },
   toggleHelp: () => { session.showHelp = !session.showHelp; render(); },
   startTest: async (d) => {
     const k = getChild(ui.childId), entry = getTest(d.id);
@@ -746,6 +765,7 @@ document.addEventListener('keydown', (e) => {
   if (ui.view !== 'maths' && ui.view !== 'pin') return;
   if (/^[0-9]$/.test(e.key)) A.key({ k: e.key });
   else if (e.key === 'Backspace') A.del();
+  else if (e.key === 'h' && ui.view === 'maths' && session && !session.feedback && canHelp(session.q.text)) A.help();
   else if (e.key === 'Enter') (session?.feedback && !session.feedback.ok ? A.next() : A.enter());
 });
 

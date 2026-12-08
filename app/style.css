@@ -136,3 +136,46 @@ details summary { color: var(--muted); font-size: .85rem; cursor: pointer; }
 .skips { color: var(--blue); white-space: nowrap; }
 .check select { width: auto; }
 details > summary { padding: 4px 0; }
+
+/* 🧮 Help me (same helper as Hometown Heroes): steps or a written sum, typed with the keypad */
+.question.small { font-size: 2rem; margin: 2vh 0 8px; }
+.btn.helpme { display: flex; margin: 0 auto 10px; background: var(--yellow); border-color: #e9b928; padding: 8px 16px; }
+.btn.helpme.on { background: var(--card); border-color: var(--line); }
+.colhelp { background: #fffdf6; border: 2.5px solid var(--ink); border-radius: 18px; padding: 8px 10px; margin: 0 0 12px; text-align: center; }
+.colhelp h4 { margin: 0 0 6px; font-size: .95rem; display: flex; justify-content: space-between; align-items: center; }
+.colhelp h4 button { border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-size: .8rem; font-weight: 800; padding: 2px 8px; cursor: pointer; }
+.colhelp .grid { display: grid; justify-content: center; row-gap: 2px; font-weight: 900; font-size: 1.6rem; }
+.colhelp .grid span { text-align: center; height: 38px; line-height: 38px; position: relative; }
+.colhelp .grid .carry { font-size: .95rem; height: 26px; line-height: 26px; color: #c8553d; }
+.colhelp .grid .cbox { display: inline-block; font-style: normal; width: 22px; height: 22px; line-height: 17px; border-radius: 6px; color: var(--blue); }
+.colhelp .grid .line { grid-column: 1 / -1; height: 0; border-top: 3.5px solid var(--ink); margin: 3px 0 5px; }
+.colhelp .grid .cell { border: 2.5px dashed #9aa3b8; border-radius: 8px; height: 36px; line-height: 31px; margin: 0 2px; }
+.colhelp .grid .cell.now, .colhelp .grid .cbox { border: 3px solid var(--blue); background: #e3ecfb; animation: hblink 1.1s ease-in-out infinite; }
+@keyframes hblink { 50% { background: #fffdf6; border-color: #a9c2ee; box-shadow: 0 0 0 5px #4f8df533; } }
+.colhelp .grid .cell.done { border: 2.5px solid var(--green); background: #e2f5ea; }
+.colhelp .grid .hl { background: #fff2c4; border-radius: 6px; box-shadow: inset 0 0 0 2.5px #e2a93a; }
+.colhelp .grid .struck { color: #a7afc0; text-decoration: line-through; text-decoration-color: #c8553d; text-decoration-thickness: 3px; }
+.colhelp .grid sup { position: absolute; left: 0; top: 5px; font-size: .8rem; color: #c8553d; line-height: 1; }
+.colhelp .tip { font-size: .9rem; margin-top: 6px; line-height: 1.35; background: #eef2fb; border-radius: 10px; padding: 6px 8px; min-height: 2.7em; }
+.colhelp .tip b { color: var(--blue); } .colhelp .tip.no { background: #fbe3dc; }
+.colhelp.shake, .colhelp .grid.shake { animation: hshake .35s; }
+@keyframes hshake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+.hsteps { max-height: 40vh; overflow: auto; }
+.hst { padding: 5px 0; border-bottom: 1.5px dashed var(--line); }
+.hst:last-child { border-bottom: 0; }
+.hst p { margin: 0 0 4px; font-size: .9rem; font-weight: 700; text-align: left; }
+.hst.done { opacity: .6; }
+.hst.done .hdots { display: none; }
+.hq { font-weight: 900; font-size: 1.2rem; }
+.hbox { display: inline-block; min-width: 34px; height: 34px; line-height: 29px; padding: 0 4px; border: 2.5px dashed #9aa3b8; border-radius: 8px; vertical-align: middle; font-weight: 900; }
+.hbox.ok { border: 2.5px solid var(--green); background: #e2f5ea; }
+.hbox.now { border: 3px solid var(--blue); background: #e3ecfb; animation: hblink 1.1s ease-in-out infinite; }
+.hchips { display: flex; flex-wrap: wrap; gap: 5px 6px; justify-content: center; }
+.hchip { display: inline-flex; flex-direction: column; align-items: center; }
+.hchip small { font-size: .68rem; color: var(--muted); font-weight: 700; line-height: 1.2; }
+.hdots { line-height: 0; margin: 4px 0 6px; }
+.hdots i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; margin: 2px; border: 2px solid var(--ink); position: relative; }
+.hdots i.y { background: var(--yellow); } .hdots i.b { background: var(--blue); }
+.hdots i.x { background: #eef0f5; border-color: #a7afc0; }
+.hdots i.x::after { content: ''; position: absolute; left: -4px; right: -4px; top: 4.5px; height: 3px; background: #c8553d; transform: rotate(-45deg); border-radius: 2px; }
+.hdots s { display: inline-block; width: 8px; }

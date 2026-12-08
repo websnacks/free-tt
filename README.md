@@ -16,6 +16,10 @@ Maths + spelling practice for kids, as an offline Progressive Web App (PWA) for 
   A grown-up ticks which tests a child can do (👧 Players → Edit → Maths tests). The child works through them;
   practice sheets start with an in-order warm-up table that stays available as a "Stuck?" helper,
   Check/Baseline sheets have a 5-minute timer. Best score per test is shown.
+- 🧮 Help me on every maths question (practice and tests): the child works it out in small steps
+  with the keypad: counting dots for small sums, a written sum (column method, carrying and borrowing)
+  for bigger + and −, counting in jumps for × and ÷, turning missing-number sums around.
+  Answers found with help score as normal and are counted as "with 🧮 help" for the grown-up.
 - Spelling words are read aloud by the phone's text-to-speech.
 - Works offline after the first load.
 - Multiple phones: Export on one phone, send the file, Import on the other. Merging is safe:
@@ -60,6 +64,7 @@ After that it works offline.
 app/            the PWA (deploy this folder)
   index.html    shell
   app.js        all logic (views, maths/spelling, parent area, merge)
+  help.js       🧮 Help me: step-by-step maths helper (shared design with Hometown Heroes)
   style.css
   sw.js         offline cache (bump CACHE name when releasing; lists every test file)
   tests/<set>/  test worksheets: index.json + one JSON per test

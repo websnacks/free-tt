@@ -1,11 +1,12 @@
 // Offline support: serve from cache, refresh the cache in the background.
 // Bump CACHE on every release: the new worker downloads everything fresh and the page reloads into it.
-const CACHE = 'learn-earn-v6';
+const CACHE = 'learn-earn-v7';
 const FILES = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './help.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
