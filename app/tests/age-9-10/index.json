@@ -1,0 +1,68 @@
+{
+ "age": "9-10",
+ "tests": [
+  {
+   "id": "y9-10-baseline",
+   "file": "baseline.json",
+   "title": "Baseline",
+   "kind": "check",
+   "warmup": 0,
+   "count": 60,
+   "timeLimitSec": 300
+  },
+  {
+   "id": "y9-10-multiplication-1",
+   "file": "multiplication-1.json",
+   "title": "Multiplication 1",
+   "kind": "multiplication",
+   "warmup": 12,
+   "count": 48,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y9-10-multiplication-2",
+   "file": "multiplication-2.json",
+   "title": "Multiplication 2",
+   "kind": "multiplication",
+   "warmup": 24,
+   "count": 36,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y9-10-missing-number-1",
+   "file": "missing-number-1.json",
+   "title": "Missing number 1",
+   "kind": "missing",
+   "warmup": 12,
+   "count": 48,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y9-10-division-1",
+   "file": "division-1.json",
+   "title": "Division 1",
+   "kind": "division",
+   "warmup": 12,
+   "count": 48,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y9-10-check-1",
+   "file": "check-1.json",
+   "title": "Check 1",
+   "kind": "check",
+   "warmup": 0,
+   "count": 60,
+   "timeLimitSec": 300
+  },
+  {
+   "id": "y9-10-check-2",
+   "file": "check-2.json",
+   "title": "Check 2",
+   "kind": "check",
+   "warmup": 0,
+   "count": 60,
+   "timeLimitSec": 300
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "age": "7-8",
+ "tests": [
+  {
+   "id": "y7-8-multiplication-1",
+   "file": "multiplication-1.json",
+   "title": "Multiplication 1",
+   "kind": "multiplication",
+   "count": 60,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y7-8-missing-number-1",
+   "file": "missing-number-1.json",
+   "title": "Missing number 1",
+   "kind": "missing",
+   "count": 60,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y7-8-division-1",
+   "file": "division-1.json",
+   "title": "Division 1",
+   "kind": "division",
+   "count": 60,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y7-8-check-1",
+   "file": "check-1.json",
+   "title": "Check 1",
+   "kind": "check",
+   "count": 60,
+   "timeLimitSec": 300
+  },
+  {
+   "id": "y7-8-multiplication-2",
+   "file": "multiplication-2.json",
+   "title": "Multiplication 2",
+   "kind": "multiplication",
+   "count": 60,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y7-8-missing-number-2",
+   "file": "missing-number-2.json",
+   "title": "Missing number 2",
+   "kind": "missing",
+   "count": 60,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y7-8-division-2",
+   "file": "division-2.json",
+   "title": "Division 2",
+   "kind": "division",
+   "count": 60,
+   "timeLimitSec": null
+  },
+  {
+   "id": "y7-8-check-2",
+   "file": "check-2.json",
+   "title": "Check 2",
+   "kind": "check",
+   "count": 60,
+   "timeLimitSec": 300
+  }
+ ]
+}
