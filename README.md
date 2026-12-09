@@ -1,6 +1,6 @@
 # Learn & Earn
 
-Live app: https://websnacks.github.io/learn-and-earn-public/
+Live app: https://websnacks.github.io/learn-and-earn/
 
 Maths + spelling practice for kids, as an offline Progressive Web App (PWA) for Android phones.
 
